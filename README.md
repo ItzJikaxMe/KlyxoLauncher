@@ -1,28 +1,33 @@
 # Klyxo Launcher
 
-Klyxo Launcher is an Android (Java) project for a Minecraft: Java Edition launcher.
+Klyxo Launcher is an Android Minecraft: Java Edition launcher project.
 
-## Current Android app
-- Landscape-first home screen with a compact left navigation rail.
-- Klyxo dark/purple visual theme.
-- Navigation pages for Home, Versions, Mods, Modpacks, Shaders, Skins, Controls and Settings.
-- Scrollable settings screen organized into Video & Rendering, Java & Memory, Touch Controls & Input, Downloads & General, and Experimental.
-- Switches, sliders, text preferences and choice dialogs persist locally with Android SharedPreferences.
+## Source foundation
 
-## MojoLauncher feature reference
-The settings categories and launcher scope are informed by the public MojoLauncher project and its documentation:
-- Video renderer and resolution options.
-- Java runtime, JVM arguments and memory allocation.
-- Touch controls, gestures, virtual mouse, gyro and gamepad configuration.
-- Download verification and download source options.
-- Minecraft versions, Forge/Fabric, mods and modpack import.
-- Android graphics/rendering compatibility.
+The complete upstream [MojoLauncher](https://github.com/MojoLauncher/MojoLauncher) source is included as the `mojo-upstream` Git submodule, pinned to upstream revision `510e12ee6825c77f6db61b8d3025841ef7b6c1e9` (branch `v3_openjdk` at import time). Its nested native/runtime submodules are retained and must also be initialized.
 
-Reference: https://github.com/MojoLauncher/MojoLauncher
-MojoLauncher is a separate open-source project based on PojavLauncher and is licensed under LGPL-3.0. Klyxo is not an official MojoLauncher build.
+This preserves the upstream Android launcher application, Java/native runtime integration, rendering backends, controls, account and version-management code, installers, resources, assets, and upstream license notices. Klyxo's own UI prototype remains in `:app`; the upstream application module is `:app_mojo`.
 
-## Important implementation status
-This repository currently contains the Klyxo Android UI and locally saved preference controls. The following launcher engine features are **not connected yet**: Microsoft authentication, Minecraft metadata/version downloads, Java runtimes, Forge/Fabric installation, mod and modpack file management, renderer/native driver setup, and starting the Minecraft process. The section pages currently indicate where those systems will be integrated; they do not claim those operations already work.
+## Clone / checkout
 
-## Build
-Open the repository in Android Studio, use JDK 17, install Android SDK 35, and sync the Gradle project.
+Use a recursive clone so all source and nested submodules are present:
+
+```bash
+git clone --recurse-submodules https://github.com/ItzJikaxMe/KlyxoLauncher.git
+```
+
+If already cloned:
+
+```bash
+git submodule update --init --recursive
+```
+
+Open the repository root in Android Studio. Use JDK 17, Gradle 8.14.5, Android SDK 36, and the NDK version required by the upstream app module.
+
+## Build target
+
+The original Mojo application is available as the `app_mojo` Gradle module. Its original launcher activity and UI are still upstream at this stage; the Klyxo UI has not yet been wired into the Mojo runtime. Do not assume the current Klyxo prototype's Launch button starts Minecraft.
+
+## Licensing
+
+MojoLauncher is distributed under LGPL-3.0. Its source, notices, and license are retained in the submodule. Klyxo modifications must preserve required attribution, notices, and LGPL source/relinking obligations. Klyxo is an independent derivative project and is not an official MojoLauncher release.

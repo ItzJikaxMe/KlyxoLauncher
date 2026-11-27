@@ -1,0 +1,3 @@
+[submodule "mojo-upstream"]
+	path = mojo-upstream
+	url = https://github.com/MojoLauncher/MojoLauncher
