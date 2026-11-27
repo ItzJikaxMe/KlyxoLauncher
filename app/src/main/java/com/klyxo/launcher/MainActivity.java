@@ -77,10 +77,15 @@ public class MainActivity extends Activity {
         TextView device = text("ANDROID  •  JAVA EDITION", 11, muted, true);
         top.addView(device);
 
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setClipToPadding(false);
+        main.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+
         content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(dp(14), dp(12), dp(14), dp(12));
-        main.addView(content, new LinearLayout.LayoutParams(-1, 0, 1));
+        content.setPadding(dp(14), dp(12), dp(14), dp(24));
+        scroll.addView(content, new ScrollView.LayoutParams(-1, -2));
         return root;
     }
 
