@@ -26,8 +26,12 @@ Open the repository root in Android Studio. Use JDK 17, Gradle 8.14.5, Android S
 
 ## Build target
 
-The original Mojo application is available as the `app_mojo` Gradle module. Its original launcher activity and UI are still upstream at this stage; the Klyxo UI has not yet been wired into the Mojo runtime. Do not assume the current Klyxo prototype's Launch button starts Minecraft.
+The original Mojo application is available as the `app_mojo` Gradle module. Its original launcher activity and UI are still upstream at this stage; the Klyxo UI has not yet been wired into the Mojo runtime. The separate `:app` module remains a Klyxo UI prototype and is not yet the full game launcher.
 
 ## Licensing
 
 MojoLauncher is distributed under LGPL-3.0. Its source, notices, and license are retained in the submodule. Klyxo modifications must preserve required attribution, notices, and LGPL source/relinking obligations. Klyxo is an independent derivative project and is not an official MojoLauncher release.
+
+
+## Continuous integration
+A GitHub Actions workflow at `.github/workflows/android.yml` checks out the repository recursively, installs JDK 17 / Android SDK 36 / the required NDK, and attempts to build `:app_mojo:assembleFullDebug`. Successful builds are uploaded as the `klyxo-android-debug` workflow artifact. The first CI run is still required to verify the full native toolchain and dependency downloads.
