@@ -16,6 +16,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+          fetch-depth: 0
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -35,12 +36,26 @@ jobs:
         with:
           gradle-version: '8.14.5'
 
-      - name: Build Mojo-based Klyxo APK
-        run: gradle :app_mojo:assembleFullDebug --stacktrace
+      - name: Verify Klyxo UI prototype
+        run: gradle :app:assembleDebug --stacktrace
 
-      - name: Upload APK
+      - name: Build Mojo runtime variants
+        run: |
+          gradle :app_mojo:assembleFullDebug --stacktrace
+          gradle :app_mojo:assembleNoruntimeDebug --stacktrace
+
+      - name: Upload Klyxo UI prototype APK
         uses: actions/upload-artifact@v4
         with:
-          name: klyxo-android-debug
-          path: mojo-upstream/app_mojo/build/outputs/apk/full/debug/*.apk
+          name: klyxo-ui-prototype
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Upload Mojo runtime APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: klyxo-mojo-builds
+          path: |
+            mojo-upstream/app_mojo/build/outputs/apk/full/debug/*.apk
+            mojo-upstream/app_mojo/build/outputs/apk/noruntime/debug/*.apk
           if-no-files-found: error
