@@ -90,7 +90,7 @@ public class MainActivity extends Activity {
     }
 
     private void addNav(LinearLayout parent, String icon, String label) {
-        TextView item = text(icon + "\\n" + label, 13, muted, true);
+        TextView item = text(icon, 18, muted, true);
         item.setGravity(Gravity.CENTER);
         item.setBackground(round(Color.TRANSPARENT, 15, 0));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(57));
